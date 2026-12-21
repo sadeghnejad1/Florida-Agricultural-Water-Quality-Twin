@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Field & River | Florida Agricultural Nutrient and Water Quality Twin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#122f43;font:15px 'Segoe UI',Arial,sans-serif}header{background:#0c3042;color:white}main,.head{margin:auto;max-width:1330px;padding:0 4%}.head,nav,.row,footer,.timer{display:flex;align-items:center;gap:16px}.head{height:78px}.brand{font-weight:650;font-size:23px;letter-spacing:-.7px}.sp{flex:1}.minor,label,.ey{font-size:11px;letter-spacing:1.2px;font-weight:700}.minor{color:#a0ded5}.head button{color:white;border-color:#79939c;background:none}button,select{font:600 14px 'Segoe UI',sans-serif;background:white;color:#15394c;border:1px solid #bfd1d3;border-radius:7px;padding:10px 14px;cursor:pointer}button:hover{background:#d6efec;color:#0c3042}nav{border-bottom:1px solid #c6d7d5;gap:26px;margin-bottom:22px}nav button{border:0;border-radius:0;padding:19px 0 14px;background:none;color:#56717a;border-bottom:3px solid transparent}nav button.on{border-color:#00816f;color:#007364}.ey{color:#007367}h1{font-size:clamp(24px,2.5vw,35px);letter-spacing:-1px;line-height:1.13;margin:8px 0 10px}h2{font-size:17px;margin:0}p{color:#476371;line-height:1.52;margin:6px 0 12px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 295px;gap:20px;margin:18px 0}article,aside,dialog{background:white;border:1px solid #d9e3e0;border-radius:15px;padding:21px;min-width:0}aside{background:#fff}label{display:block;margin:18px 0 7px;color:#435c64;letter-spacing:.4px}select{width:100%}input{accent-color:#007d73;min-width:0}aside input{width:100%}aside p,footer,small{font-size:13px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 16px}.cards>div{border-left:3px solid #129b88;padding-left:13px}.cards>div:nth-child(2){border-color:#356eb0}.cards>div:last-child{border-color:#de693d}.cards b{font-size:clamp(18px,2vw,29px);display:block;margin:4px 0;letter-spacing:-.7px}.cards span{color:#56717a;font-size:13px}.cards small{font-weight:500;letter-spacing:0}#graphic svg{width:100%;display:block}canvas{display:block;width:100%;height:186px;touch-action:pan-y;cursor:crosshair}#play{border:0;border-radius:50%;background:#00776c;color:white;width:39px;height:39px;padding:0}.timer{padding-top:8px}.timer input{flex:1}.timer b{font-size:14px}.key{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;margin-top:14px}.key span{font-weight:600}.note{background:#e6f4ef;border-radius:9px;padding:14px;color:#174a47;margin-top:18px;font-size:14px;line-height:1.5}.fine{font-size:12px;color:#4f6875;margin:12px 0 0}footer{align-items:start;padding-bottom:22px;line-height:1.5;color:#476371}a{color:#00685d}dialog{width:min(94%,680px);padding:26px;color:inherit}dialog::backdrop{background:#08263ba6}#close{float:right}.line{height:11px;background:#e8efee;margin:5px 0 16px}.line i{display:block;height:100%;background:#00776c}#graphic{font-size:13px}#readout{font-size:13px;font-variant-numeric:tabular-nums;color:#234b59;margin-top:10px;min-height:20px}#export{white-space:nowrap}.legend{font-size:11px;letter-spacing:1px;color:#476371;font-weight:700}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.minor{display:none}.brand{font-size:20px}.head{height:60px}article,aside{padding:14px}nav{gap:16px}nav button{font-size:13px}.cards span,.cards small{font-size:11px}.cards{gap:5px}.cards>div{padding-left:6px}.row,footer{flex-wrap:wrap}.timer{gap:7px}.timer b{font-size:12px}.head{gap:8px}.head button{font-size:12px;padding:8px}.key{gap:8px}#graphic svg{min-height:90px}main{padding:0 3%}}
+</style>
+<header><div class="head"><svg width="41" height="42" viewBox="0 0 44 42" stroke="#73e3c6" stroke-width="3" fill="none"><path d="M2 14L21 4L41 14M3 22Q12 14 21 22T41 22M3 31Q12 23 21 31T41 31"/></svg><div class="brand">Field & River</div><div class="minor">SOUTHWEST FLORIDA &nbsp; / &nbsp; WATER QUALITY</div><div class="sp"></div><button id="methods">Data & methods</button></div></header>
+<main><nav><button>Field runoff</button><button>River sampling</button><button>Model test</button></nav>
+<div class="ey" id="ey"></div><h1 id="title"></h1><p id="sub"></p>
+<div class="layout"><article><div class="cards" id="cards"></div><div id="graphic"></div><div id="key" class="key"></div><canvas id="graph" aria-label="Daily series. Use the date slider below to read values."></canvas><div class="timer"><button id="play" aria-label="Play or pause daily records">▶</button><b id="stamp"></b><input id="scrub" type="range" min="0" aria-label="Day in record"><button id="peak">Peak</button></div><div id="readout" aria-live="off"></div></article>
+<aside><h2 id="settings">Scenario settings</h2><label for="year">WATER YEAR</label><select id="year"><option>2023</option><option selected>2024</option></select>
+<section id="fld"><label for="soil">SOIL CONDUCTIVITY</label><select id="soil"><option value="3">3 mm/h · Low</option><option value="10" selected>10 mm/h · Middle</option><option value="30">30 mm/h · High</option></select><label for="chem">ASSUMED RUNOFF NOₓ–N</label><select id="chem"><option value="1">1.00 mg N/L</option><option value=".7">0.70 mg N/L</option></select><p>Constant concentration is a scenario input. The smaller value does not imply a 30% change in fertilizer use.</p></section>
+<section id="sam" hidden><label for="gap">SAMPLE EVERY</label><select id="gap"><option>7</option><option>14</option><option selected>28</option></select><label for="offset" id="first">STARTING DAY</label><input type="range" min="0" max="27" value="20" id="offset"><p id="samples"></p></section>
+<section id="ml" hidden><label for="model">CONCENTRATION ESTIMATOR</label><select id="model"><option value="rf">Forest + SWMM</option><option value="no_swmm">Forest without SWMM</option><option value="season">Training monthly mean</option></select><p>Both forests use same-day flow, conductance, weather and season. Only the first adds modeled field runoff.</p></section>
+<div class="note" id="note"></div><p class="fine" id="fine"></p></aside></div>
+<footer><div>Historical research prototype · Water years begin October 1. The field and river are separate scales. Field runoff is a proxy predictor, never a measured source of river nutrients.</div><div class="sp"></div><button id="export">Export view ↓</button></footer>
+</main><dialog id="info"><button id="close">Close</button><h2>Florida Agricultural Nutrient & Water Quality Twin</h2>
+<p>This offline replay combines a hypothetical one-hectare field with regional observations. It cannot attribute loads to agriculture, estimate groundwater leaching or predict algal blooms.</p>
+<h2>What was measured?</h2><p><a href="https://waterdata.usgs.gov/monitoring-location/USGS-02292900/">USGS 02292900 at Franklin Lock</a> provides approved daily discharge, specific conductance and nitrate plus nitrite as N. Daily transport is approximated from mean flow × mean concentration × 86.4 for m³/s, mg/L and kg/day. Only paired days contribute. <a href="https://mesonet.agron.iastate.edu/request/download.phtml">IEM</a> hourly Fort Myers airport rain uses RSW with FMY backup. Traces and unresolved hours are zero in the simulation.</p>
+<h2>What was modeled?</h2><p>EPA SWMM 5.2.4 simulates Green–Ampt infiltration on a 100 m square with a 0.3% slope. Surface export multiplies runoff volume by an assumed event mean concentration. The cutaway is schematic. No plot measurements calibrate it.</p>
+<p>Calendar sampling retains scheduled dates with observed chemistry, interpolates linearly and extends end values to the year boundaries. It still uses daily flow. Model testing compares 669 matched days in WY 2023–24 with models trained on 994 days in WY 2020–22. No observed nutrient concentration is an input. This is a same-day reconstruction, not a forecast.</p></dialog>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id),F=(x,k=1)=>x==null?'—':x.toLocaleString('en-US',{minimumFractionDigits:k,maximumFractionDigits:k}),sum=x=>x.reduce((a,b)=>a+(b||0),0),teal='#007b70',blue='#3069aa',red='#ca502a',navy='#112f43';
+let tab=0,A=[],idx=0,series=[],samples=[],plotTitle,play,scaleY;
+function val(i){return +$(i).value} function date(i){return new Date(A[i].date+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}
+function set(i,s){$(i).textContent=s}
+function card(...v){$('cards').innerHTML=v.map(([a,b,c])=>'<div><span>'+a+'</span><b>'+b+' <small>'+c+'</small></b></div>').join('')}
+function stop(){clearInterval(play);play=null;set('play','▶')}
+function render(reset=false){
+ stop();let y=val('year'); A=data.filter(x=>x.wy===y);$('scrub').max=A.length-1;idx=reset?A.findIndex(x=>x.date===y+'-06-13'):Math.min(A.length-1,idx);
+ document.querySelectorAll('nav button').forEach((x,i)=>{x.classList.toggle('on',tab===i);x.setAttribute('aria-pressed',i===tab)});
+ ['fld','sam','ml'].forEach((id,i)=>$(id).hidden=i!==tab);samples=[];$('graphic').innerHTML='';
+ let ref=A.map(x=>x.kg==null?null:x.kg/1000),total=sum(ref);
+ set('ey',tab===0?'EPA SWMM 5.2.4   /   Illustrative agricultural field':'Caloosahatchee River   /   USGS 02292900   /   Franklin Lock');
+ if(tab===0){
+ let k=val('soil'),c=val('chem'),r=A.map(x=>x['runoff'+k]),mass=r.map(v=>v*c*.01);
+ set('title','When does rainfall become surface runoff?');set('sub','Explore a one-hectare field under recorded airport rainfall. Change soil properties and assumed chemistry to compare surface export.');
+ card(['Rainfall input',F(sum(A.map(x=>x.rain)),0),'mm'],['Modeled runoff',F(sum(r)),'mm'],['Surface export',F(sum(mass),2),'kg N/ha']);
+ series=[['Rainfall',A.map(x=>x.rain),blue],['Runoff',r,teal]];plotTitle='mm/day';
+ set('note','The two highest runoff days contributed '+F(100*sum([...r].sort((a,b)=>b-a).slice(0,2))/sum(r))+'% of modeled runoff in WY '+y+'. The same fraction applies to export because concentration is fixed.');
+ set('fine',sum(A.map(x=>x.backup))+' backup rain hours · '+sum(A.map(x=>x.missing))+' unobserved hours set to zero. The field is uncalibrated. No subsurface drainage is modeled.');
+ }else if(tab===1){
+ set('title','What would periodic sampling have missed?');set('sub','Compare the daily transport benchmark with a reconstructed series based on less frequent chemistry measurements and the same daily flow.');
+ let g=val('gap');$('offset').max=g-1;let o=val('offset');set('first','FIRST VISIT  ·  '+date(o));
+ for(let i=o;i<A.length;i+=g)if(A[i].n!=null)samples.push(i);
+ let est=A.map((x,i)=>{if(x.kg==null)return null;let b=samples.find(j=>j>=i)??samples.at(-1),a=samples.findLast(j=>j<=i)??samples[0];return .0864*x.q*(A[a].n+(A[b].n-A[a].n)*(i-a)/(b-a||1))});
+ let bias=(sum(est)/total-1)*100;
+ card(['Daily benchmark',F(total),'t N'],['Scheduled estimate',F(sum(est)),'t N'],['Load error',(bias>0?'+':'')+F(bias),'%']);
+ set('samples',samples.length+' usable samples. The daily benchmark covers '+ref.filter(x=>x!=null).length+' paired days.');
+ series=[['Daily benchmark',ref,navy],['Reconstruction',est,red]];plotTitle='tons N/day';
+ set('note','This schedule '+(bias>0?'overestimates':'underestimates')+' transport by '+F(Math.abs(sum(est)-total))+' metric tons of nitrate plus nitrite as N. Move the starting day to test timing.');
+ set('fine','Dots mark retained dates. Estimates interpolate between samples. Gaps in the daily benchmark are excluded from both totals.');
+ }else{
+ set('title','Can a model reconstruct missing chemistry?');set('sub','Test predictions against later USGS observations. Change the estimator to isolate the contribution of SWMM runoff.');
+ let key=$('model').value,test=A.filter(x=>x.rf!=null),mae=k=>sum(test.map(x=>Math.abs(x.n-x[k])))/test.length,mean=sum(test.map(x=>x.n))/test.length,r2=1-sum(test.map(x=>(x[key]-x.n)**2))/sum(test.map(x=>(x.n-mean)**2)),bias=100*(sum(test.map(x=>x[key]*x.q*86.4))/sum(test.map(x=>x.kg))-1);
+ card(['Mean absolute error',F(mae(key),4),'mg N/L'],['Test R²',F(r2,3),''],['Load bias',F(bias),'%']);
+ series=[['USGS',A.map(x=>x.n),navy],['Estimate',A.map(x=>x[key]),red]];plotTitle='mg N/L';
+ $('graphic').innerHTML=['season','no_swmm','rf'].map((k,i)=>'<div class="row">'+['Training monthly mean','Forest','Forest + SWMM'][i]+'<div class="sp"></div>'+F(mae(k),4)+'</div><div class="line"><i style="width:'+mae(k)*1000+'%;background:'+(k===key?red:teal)+'"></i></div>').join('');
+ set('note',test.length+' test days in WY '+y+'. Bars show mean absolute error in mg N/L. Smaller is better.');
+ set('fine','Observed values are shown wherever available. Scores use only dates with sufficient predictor and target data. A negative R² indicates worse performance than the test-year mean.');
+ }
+ $('key').innerHTML=series.map(s=>'<span style="color:'+s[2]+'">━ '+s[0]+'</span>').join('')+'<span>'+plotTitle+'</span>';scaleY=Math.max(...series.flatMap(x=>x[1]))*1.08;draw()
+}
+function draw(){
+ $('scrub').value=idx;set('stamp',date(idx));let v=A[idx];
+ if(tab===0){
+ const r=series[1][1][idx];$('graphic').innerHTML='<svg viewBox="0 0 740 148" role="img" aria-label="Illustrative field cross-section"><rect width="740" height="148" rx="9" fill="#e6f2f6"/><path d="M0 72L555 88L612 127L740 99V148H0" fill="#be9167"/><path d="M0 104L541 116L580 148H0" fill="#966546"/><path d="M0 71L555 87L602 121" fill="none" stroke="#5d9249" stroke-width="9"/>'+Array.from({length:17},(_,i)=>'<g transform="translate('+(i*31+12)+' '+(69+i*.9)+')" fill="#357951"><path d="M0 0Q-17 -7 -13 -19Q1 -16 0 0 M0 0Q17 -7 14 -21Q0 -16 0 0"/></g>').join('')+Array.from({length:Math.min(85,Math.ceil(v.rain))},(_,i)=>'<path stroke="#539bd4" stroke-width="2" d="M'+(10+i*103%520)+' '+(5+i*13%38)+'l-4 9"/>').join('')+(r>0?'<path d="M0 65L555 81L612 118H740" stroke="#199cb5" fill="none" stroke-width="'+Math.min(12,1+r/4)+'"/>':'')+'<g font-family="Segoe UI,Arial" font-weight="bold" font-size="15"><text x="17" y="132" fill="white">Illustrative field · 1 ha</text><text x="558" y="28" fill="#153d4e">Surface export</text><text x="558" y="52" fill="#096f69">'+F(r*val('chem')*10,2)+' g N/day</text></g></svg>';
+ }
+ let el=$('graph'),w=el.width=el.clientWidth*2,h=el.height=el.clientHeight*2,g=el.getContext('2d'),X=i=>60+(w-78)*i/(A.length-1),Y=v=>h-46-v/scaleY*(h-66);
+ g.font='21px Segoe UI,Arial';g.fillStyle='#55707d';
+ for(let i=0;i<=3;i++){let y=Y(scaleY*i/3);g.fillText(F(scaleY*i/3,scaleY>10?0:1),0,y+6);g.strokeStyle='#e2e9e8';g.beginPath();g.moveTo(58,y);g.lineTo(w-10,y);g.stroke()}
+ for(let i=0;i<12;i+=w<950?3:2)g.fillText(['Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep'][i],X(i*30.45),h-10);
+ for(let [,arr,col] of series){g.strokeStyle=g.fillStyle=col;g.lineWidth=3;g.beginPath();let ok=false;arr.forEach((v,i)=>{if(v==null){ok=false;return}if(tab===0){if(v>0)g.fillRect(X(i),Y(v),Math.max(2,(w-78)/366),Y(0)-Y(v))}else{if(ok)g.lineTo(X(i),Y(v));else g.moveTo(X(i),Y(v));ok=true}});g.stroke()}
+ g.fillStyle=red;for(let j of samples){g.beginPath();g.arc(X(j),Y(series[1][1][j]),5,0,7);g.fill()}
+ g.fillStyle=navy;g.fillRect(X(idx),6,2,h-46);
+ for(let [,arr,col] of series)if(arr[idx]!=null){g.fillStyle=col;g.beginPath();g.arc(X(idx),Y(arr[idx]),7,0,7);g.fill()}
+ set('readout',series.map(([name,a])=>name+' '+F(a[idx],tab===0?2:3)).join('  ·  ')+' '+plotTitle+(tab===0?(v.missing?'  ·  Rain gap':v.backup?'  ·  Backup used':''):'  ·  Flow '+F(v.q)+' m³/s'))
+}
+document.querySelectorAll('nav button').forEach((x,i)=>x.onclick=()=>{tab=i;render()});
+document.querySelectorAll('select').forEach(x=>x.onchange=()=>render(x.id==='year'));$('offset').oninput=()=>render();$('scrub').oninput=e=>{stop();idx=+e.target.value;draw()};
+$('graph').onpointerdown=e=>{stop();idx=Math.round(Math.min(1,Math.max(0,(2*e.offsetX-60)/($('graph').width-78)))*(A.length-1));draw()};
+$('peak').onclick=()=>{stop();let a=series[tab===0?1:0][1];idx=a.indexOf(Math.max(...a));draw()};
+$('play').onclick=()=>{if(play)return stop();set('play','Ⅱ');play=setInterval(()=>{idx=(idx+1)%A.length;draw()},175)};
+$('methods').onclick=()=>{stop();$('info').showModal()};$('close').onclick=()=>$('info').close();
+$('export').onclick=()=>{let a=document.createElement('a'),csv=['date,'+series.map(s=>s[0]+' ('+plotTitle+')').join(',')+',scheduled_sample,surface_export_kg,scenario',...A.map((x,i)=>[x.date,series[0][1][i],series[1][1][i],samples.includes(i)?1:0,tab===0?series[1][1][i]*val('chem')*.01:'',tab===0?'K'+val('soil')+'_EMC'+val('chem'):tab===1?'days'+val('gap')+'_phase'+val('offset'):$('model').value].join(','))];a.href=URL.createObjectURL(new Blob([csv.join('\n')],{type:'text/csv'}));a.download='Florida_WY'+val('year')+'_'+['field','sampling','test'][tab]+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+window.addEventListener('resize',draw);render(true)
+</script></html>
